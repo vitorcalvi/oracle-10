@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "research_proposal",
+  "agent_pool": 10,
+  "roles": {
+    "explorer": 5,
+    "verifier": 2,
+    "synthesizer": 1,
+    "metacognitive": 1,
+    "orchestrator": 1
+  },
+  "activation": {
+    "simple": 1,
+    "complex_initial_explorers": 3,
+    "complex_target_range": [
+      4,
+      6
+    ],
+    "max": 10
+  },
+  "model_families_target": [
+    3,
+    5
+  ],
+  "rounds": {
+    "initial_range": [
+      2,
+      3
+    ],
+    "max": 6
+  },
+  "budget": {
+    "enforce": true,
+    "max_total_tokens": null,
+    "max_wall_seconds": null,
+    "max_cost_usd": null,
+    "require_explicit_limits_before_live_run": true
+  },
+  "independent_first_round": true,
+  "communication": "sparse_structured",
+  "verification": "external_when_available",
+  "memory": {
+    "verified_only": true,
+    "versioned": true,
+    "policy_updates": "held_out_validation_and_rollback"
+  },
+  "stop_conditions": [
+    "acceptance_criteria_met",
+    "budget_exhausted",
+    "no_expected_marginal_gain",
+    "unresolved_risk"
+  ],
+  "benchmark_agent_counts": [
+    1,
+    3,
+    5,
+    7,
+    10
+  ]
+}
